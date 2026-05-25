@@ -1,0 +1,47 @@
+name: generate-video
+description: >
+  Generate a video from a key frame image using Google Gemini's Veo API.
+  Accepts a local image path or URL, a text prompt, and an output path.
+  Returns the path to the generated video file.
+
+# Copy this skill definition into your agent's skill configuration.
+# The script path below assumes helperTools is cloned at C:\dev\vibeCode\helperTools.
+# Adjust the path if your setup differs.
+
+invocation:
+  command: >
+    python C:\dev\vibeCode\helperTools\video-generation\generate_video.py
+    --image "{image}"
+    --prompt "{prompt}"
+    --output "{output}"
+    --json
+  parameters:
+    image:
+      type: string
+      required: true
+      description: Path to a local image file or HTTPS URL to use as the key frame.
+    prompt:
+      type: string
+      required: true
+      description: Text prompt describing the desired video motion and scene.
+    output:
+      type: string
+      required: true
+      description: File path where the generated video will be saved.
+    duration:
+      type: integer
+      required: false
+      default: 8
+      description: Video duration in seconds (5-8).
+    aspect_ratio:
+      type: string
+      required: false
+      default: "16:9"
+      description: "Aspect ratio: 16:9 (landscape) or 9:16 (portrait)."
+
+output:
+  format: json
+  fields:
+    ok: Whether generation succeeded.
+    output: Absolute path to the saved video file.
+    error: Error message (only present on failure).
