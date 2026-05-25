@@ -6,6 +6,7 @@ A collection of utility scripts for AI agents. Each tool lives in its own folder
 
 | Tool                                        | Description                                        |
 |---------------------------------------------|----------------------------------------------------|
+| [gif-to-ansi](./gif-to-ansi/)               | Convert animated GIFs/videos to ANSI terminal art  |
 | [video-generation](./video-generation/)     | Generate videos from a key frame image (Gemini Veo)|
 
 ## Setup

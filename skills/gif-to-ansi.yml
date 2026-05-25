@@ -1,0 +1,50 @@
+name: gif-to-ansi
+description: >
+  Convert an animated GIF or short video into truecolor ANSI terminal art.
+  Uses half-block characters for high-fidelity rendering. Can play in terminal,
+  save to file, or export individual frames with a JSON manifest.
+
+# Copy this skill definition into your agent's skill configuration.
+# The script path below assumes helperTools is cloned at C:\dev\vibeCode\helperTools.
+# Adjust the path if your setup differs.
+
+invocation:
+  command: >
+    python C:\dev\vibeCode\helperTools\gif-to-ansi\gif_to_ansi.py
+    "{input}"
+    -o "{output}"
+    --width {width}
+  parameters:
+    input:
+      type: string
+      required: true
+      description: Path to the animated GIF or video file to convert.
+    output:
+      type: string
+      required: true
+      description: File path where the ANSI animation stream will be saved.
+    width:
+      type: integer
+      required: false
+      default: 80
+      description: Output width in terminal columns.
+    fps:
+      type: number
+      required: false
+      description: Override frame rate. Videos use source FPS when omitted.
+    loop_count:
+      type: integer
+      required: false
+      default: 1
+      description: Number of animation loops.
+    frames_dir:
+      type: string
+      required: false
+      description: Directory to export individual frame files and manifest.json.
+
+output:
+  format: file
+  description: >
+    Writes an ANSI-escaped text stream to the output path.
+    If --frames-dir is used, also writes numbered .txt frame files
+    and a manifest.json with per-frame delay information.
